@@ -1,5 +1,6 @@
 from typing import Any
 
+
 """Тип для контекста DAG."""
 ContextOfDAG = dict[str, Any]
 
