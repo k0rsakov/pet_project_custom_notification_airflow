@@ -20,4 +20,4 @@ class NotificationMessageDAG(Enum):
 class TgChatsEnum(Enum):
     """Ид чатов в TG."""
 
-    VIDEO_TEST = "-1"  # Тестовая группа
+    VIDEO_TEST = "-1003137292826"  # Тестовая группа
