@@ -1,14 +1,9 @@
 import logging
-import os
-
-from typing import Union
 
 import requests
 
 from airflow.models import Variable
 from common.local_config import TgChatsEnum
-from common.type_hinting import SendDataFrameTG
-from common.type_hinting import SendFileTG
 from common.type_hinting import SendMessageTG
 
 
@@ -18,7 +13,7 @@ class TelegramOperator:
     def __init__(
         self,
         token_url: str = Variable.get("tg_token"),
-        chat_id: int = TgChatsEnum.UGC_APPMETRICA.value,
+        chat_id: int = TgChatsEnum.VIDEO_TEST.value,
     ):
         """
         Инициализация класса.
