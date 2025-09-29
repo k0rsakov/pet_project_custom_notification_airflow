@@ -117,7 +117,7 @@ class CustomNotificationAirflow(TelegramOperator):
 
         :return: Ссылку на DAG в нужном окружении.
         """
-        return f"https://0.0.0.0:8080/dags/{self.name_of_dag}/grid"
+        return f"http://0.0.0.0:8080/dags/{self.name_of_dag}/grid"
 
     def __get_tg_login_owner_of_dag(self) -> str:  # noqa: C901
         """
