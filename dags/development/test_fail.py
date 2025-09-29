@@ -37,7 +37,7 @@ args = {
     "owner": OWNER,
     "email": [f"{OWNER}@ritm.media"],
     "start_date": pendulum.datetime(2023, 1, 1, tz="Europe/Moscow"),
-    "catchup": True,
+    "catchup": False,
     "on_failure_callback": send_fail,
     "retries": 3,
     # You can also say a task can only run if the previous run of the task in the previous DAG Run succeeded.
@@ -47,7 +47,7 @@ args = {
 }
 
 
-def fail_task(**context) -> None:
+def fail_task() -> None:
     """
     Печатает контекст DAG.
 
