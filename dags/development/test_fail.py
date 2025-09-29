@@ -5,6 +5,9 @@ import pendulum
 from airflow import DAG
 from airflow.operators.empty import EmptyOperator
 from airflow.operators.python import PythonOperator
+from common.CustomNotificationAirflow import CustomNotificationAirflow
+from common.type_hinting import ContextOfDAG
+from common.type_hinting import SendMessageTG
 
 
 # Конфигурация DAG
@@ -19,7 +22,7 @@ LONG_DESCRIPTION = """
 SHORT_DESCRIPTION = "SHORT DESCRIPTION"
 
 
-def send_fail(context):
+def send_fail(context: ContextOfDAG) -> SendMessageTG:
     """
     Отправляет сообщение в TG при падении DAG.
 
