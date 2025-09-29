@@ -64,7 +64,7 @@ def create_airflow_variable( # noqa: PLR0913
 
 if __name__ == "__main__":
     create_airflow_variable(
-        key="example_key",
+        key="tg_token",
         value="example_value",
         description="This is an example variable",
         user_name="airflow",
