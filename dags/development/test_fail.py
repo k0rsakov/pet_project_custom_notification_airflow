@@ -37,7 +37,6 @@ def send_fail(context: ContextOfDAG) -> SendMessageTG:
 # https://github.com/apache/airflow/blob/343d38af380afad2b202838317a47a7b1687f14f/airflow/example_dags/tutorial.py#L39
 args = {
     "owner": OWNER,
-    "email": [f"{OWNER}@ritm.media"],
     "start_date": pendulum.datetime(2023, 1, 1, tz="Europe/Moscow"),
     "catchup": False,
     "on_failure_callback": send_fail,
