@@ -15,6 +15,7 @@ class NotificationMessageDAG(Enum):
     SUCCESS = "\U00002705 SUCCESS DAG"
     ALERT = "\U000026a1 ALERT DAG"
     SLA = "\U0001f5ff SLA DAG"
+    RETRY = "\U0001f300 RETRY DAG"
 
 
 class TgChatsEnum(Enum):

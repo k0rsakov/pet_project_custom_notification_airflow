@@ -8,7 +8,7 @@ from airflow.operators.python import PythonOperator
 from common.CustomNotificationAirflow import CustomNotificationAirflow
 from common.type_hinting import ContextOfDAG
 from common.type_hinting import SendMessageTG
-
+from common.local_config import NotificationMessageDAG
 
 # Конфигурация DAG
 OWNER = "i.korsakov"
@@ -41,7 +41,7 @@ def send_retry(context: ContextOfDAG) -> SendMessageTG:
     @return: Ничего не возвращает, отправляет сообщение в tg, если DAG упал.
     """
     notifier = CustomNotificationAirflow(**context)
-    notifier.callback_into_telegram()
+    notifier.callback_into_telegram(text=NotificationMessageDAG.RETRY.value)
 
 
 # Описание возможных ключей для default_args
