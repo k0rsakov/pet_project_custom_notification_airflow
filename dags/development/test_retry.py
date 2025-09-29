@@ -3,7 +3,6 @@ import logging
 import pendulum
 
 from airflow import DAG
-
 from airflow.operators.empty import EmptyOperator
 from airflow.operators.python import PythonOperator
 
@@ -29,6 +28,7 @@ def send_fail(context):
     """
     notifier = CustomNotificationAirflow(**context)
     notifier.callback_into_telegram()
+
 
 def send_retry(context):
     """
