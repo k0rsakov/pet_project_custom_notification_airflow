@@ -55,9 +55,9 @@ def fail_task() -> None:
     @param context: Контекст DAG.
     @return: Ничего не возвращает.
     """
-    f = 1 / 0
+    foo = 1 / 0
 
-    logging.info(f)
+    logging.info(foo)
 
 
 with DAG(
