@@ -10,7 +10,7 @@ logging.basicConfig(
 )
 
 
-def create_airflow_variable( # noqa: PLR0913
+def create_airflow_variable(  # noqa: PLR0913
     key: str | None = None,
     value: str | None = None,
     description: str | None = None,

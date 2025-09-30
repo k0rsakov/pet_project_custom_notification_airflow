@@ -28,7 +28,7 @@ class TelegramOperator:
 
     def _generate_url(
         self,
-        method: str = None,
+        method: str | None = None,
     ) -> str:
         """
         Вспомогательный метод для отправки обработки api telegram.
@@ -42,9 +42,9 @@ class TelegramOperator:
     def telegram_send_message(
         self,
         text: str = "_",
-        message_thread_id: int = None,
+        message_thread_id: int | None = None,
         parse_mode: str = "html",
-        disable_notification: bool = False,
+        disable_notification: bool = False,  # noqa: FBT001, FBT002
     ) -> SendMessageTG:
         """
         Метод для отправки сообщения в телеграм-чат.
@@ -73,4 +73,4 @@ class TelegramOperator:
         if response.ok:
             logging.info("Message sent successfully.")
         else:
-            logging.info("Error sending message:", response.text)
+            logging.info("Error sending message:", response.text)  # noqa: PLE1205

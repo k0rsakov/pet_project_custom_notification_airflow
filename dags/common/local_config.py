@@ -8,6 +8,7 @@ class TgTokenEnum(Enum):
 
     VIDEO_BOT_TOKEN = Variable.get("tg_token")
 
+
 class NotificationMessageDAG(Enum):
     """Сообщения для уведомлений о статусе DAG."""
 

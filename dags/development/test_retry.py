@@ -6,9 +6,10 @@ from airflow import DAG
 from airflow.operators.empty import EmptyOperator
 from airflow.operators.python import PythonOperator
 from common.CustomNotificationAirflow import CustomNotificationAirflow
+from common.local_config import NotificationMessageDAG
 from common.type_hinting import ContextOfDAG
 from common.type_hinting import SendMessageTG
-from common.local_config import NotificationMessageDAG
+
 
 # Конфигурация DAG
 OWNER = "i.korsakov"

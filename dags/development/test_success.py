@@ -56,7 +56,7 @@ def success_task(**context) -> None:
     @return: Ничего не возвращает.
     """
 
-    for context_value in context:
+    for context_value in context:  # noqa: PLC0206
         logging.info(
             f"key_name – {context_value} | "
             f"value_name – {context[context_value]} | "

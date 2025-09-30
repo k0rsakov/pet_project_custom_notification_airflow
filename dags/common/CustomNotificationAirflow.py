@@ -65,7 +65,7 @@ class CustomNotificationAirflow(TelegramOperator):
 
         :return: Возвращает словарь с отпусками после чтения.
         """
-        with open(
+        with Path.open(
             Path(__file__).parent.joinpath("vacation.json"),
             encoding="utf-8",
         ) as f:
@@ -149,12 +149,11 @@ class CustomNotificationAirflow(TelegramOperator):
                 logging.info("Общее исключение. Смотрите исключение в логах")
                 raise ex
 
-    def callback_into_telegram(self, text: str = NotificationMessageDAG.FAIL.value, environment: str = "prod") -> None:
+    def callback_into_telegram(self, text: str = NotificationMessageDAG.FAIL.value) -> None:
         """
         Метод, который отправляет сообщение в телеграм, если он указан в каком-то `callback` внутри DAG.
 
         :param text: Текст, который должен быть отправлен в телеграм; default: `FAIL DAG`.
-        :param environment: Принимает два атрибута `prod`/`dev`, которые формируют верную ссылку на DAG; default:`prod`.
         :return: None
         """
 
@@ -162,8 +161,7 @@ class CustomNotificationAirflow(TelegramOperator):
         link_to_dag = self.__get_link_on_web_dag()
 
         self.telegram_send_message(
-            text=
-            f"message: {text}\n"
+            text=f"message: {text}\n"
             f"name of DAG: {self.name_of_dag}\n"
             f"owner: {self.__get_tg_login_owner_of_dag()}\n"
             f"datetime (Moscow): {self.get_time_callback()}\n"
