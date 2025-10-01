@@ -39,7 +39,7 @@ def send_retry(context: ContextOfDAG) -> SendMessageTG:
     Отправляет сообщение в TG при падении DAG.
 
     @param context: Контекст DAG
-    @return: Ничего не возвращает, отправляет сообщение в tg, если DAG упал.
+    @return: Ничего не возвращает, отправляет сообщение в tg, если DAG пошёл на повтор.
     """
     notifier = CustomNotificationAirflow(**context)
     notifier.callback_into_telegram(text=NotificationMessageDAG.RETRY.value)
